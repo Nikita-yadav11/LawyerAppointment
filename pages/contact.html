@@ -1,0 +1,265 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Lawyer Appointment</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background-color: #F5F5EF;
+            color: #1F2839;
+        }
+        .contact-section {
+            padding: 50px 0;
+        }
+        .contact-info, .contact-form {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-custom {
+            background-color: #B69D74;
+            color: white;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-family: "Times New Roman", serif;
+        }
+        .btn-custom:hover {
+            background-color: #A0805F;
+        }
+        .navbar {
+            background-color: #1F2839;
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+            font-family: "Times New Roman", serif;
+        }
+        .footer {
+            background-color: #1F2839;
+            color: white;
+            padding: 15px 0;
+        }
+        h2, h4, p, label, input, textarea, .error {
+            color: #1F2839;
+            font-family: "Times New Roman", serif;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .icon {
+            color: #B69D74; 
+            margin-right: 8px;
+        }
+        /* Chat Box Styling */
+        .chat-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+        }
+        .chat-header {
+            background: #1F2839;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .chat-body {
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+        }
+        .chat-input {
+            padding: 10px;
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 5px;
+            border: none;
+            outline: none;
+        }
+        .chat-input button {
+            background: #B69D74;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .chat-message {
+            margin-bottom: 10px;
+        }
+        .user-message {
+            text-align: right;
+            color: #1F2839;
+        }
+        .bot-message {
+            text-align: left;
+            color: #1F2839;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <div class="container">
+        <h2 class="text-center mb-4"><b>Contact Us</b></h2>
+        <p class="text-center text-muted">Reach out for assistance. We're here to help!</p>
+
+        <div class="row mt-5">
+            <!-- Contact Info -->
+            <div class="col-md-5">
+                <div class="contact-info">
+                    <h4><i class="bi bi-geo-alt icon"></i> Office Location</h4>
+                    <p>123 Legal Street, City, Country</p>
+
+                    <h4><i class="bi bi-telephone icon"></i> Phone</h4>
+                    <p>+1 234 567 890</p>
+
+                    <h4><i class="bi bi-envelope icon"></i> Email</h4>
+                    <p>support@lawyerappointment.com</p>
+
+                    <h4><i class="bi bi-chat-dots icon"></i> Live Chat</h4>
+                    <p><button class="btn btn-custom" onclick="openChat()">Start Chat</button></p>
+                </div>
+                <br>
+                
+           
+
+            <!-- Chat Box -->
+<div class="chat-box" id="chatBox">
+    <div class="chat-header">Live Chat <button onclick="closeChat()" style="float:right; background:none; border:none; color:white;">X</button></div>
+    <div class="chat-body" id="chatBody">
+        <p class="bot-message">Hello! How can we assist you today?</p>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+</div>
+
+<script>
+    function openChat() {
+        document.getElementById("chatBox").style.display = "flex";
+    }
+    
+    function closeChat() {
+        document.getElementById("chatBox").style.display = "none";
+    }
+    
+    function sendMessage() {
+        let inputField = document.getElementById("chatInput");
+        let message = inputField.value.trim();
+        let chatBody = document.getElementById("chatBody");
+        
+        if (message !== "") {
+            chatBody.innerHTML += `<p class='user-message'>${message}</p>`;
+            inputField.value = "";
+            setTimeout(() => {
+                let response = "I'm here to assist you!";
+                if (message.toLowerCase().includes("appointment")) {
+                    response = "You can book an appointment on our website.";
+                } else if (message.toLowerCase().includes("lawyer")) {
+                    response = "We have expert lawyers ready to assist you.";
+                } else if (message.toLowerCase().includes("fees")) {
+                    response = "Our fees vary depending on the case. Please contact us for details.";
+                } else if (message.toLowerCase().includes("working hours")) {
+                    response = "Our office is open from 9 AM to 6 PM, Monday to Friday.";
+                } else if (message.toLowerCase().includes("services")) {
+                    response = "We offer legal consultations, case handling, and document review services.";
+                }
+                chatBody.innerHTML += `<p class='bot-message'>${response}</p>`;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+        }
+    }
+</script>
+
+
+            <!-- Contact Form -->
+            <div class="col-md-7">
+                <div class="contact-form">
+                    <h4>Send Us a Message</h4>
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+                            <div class="error" id="nameError"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Your Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            <div class="error" id="emailError"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Your Message</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="Write your message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-custom w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let message = document.getElementById("message").value.trim();
+        let nameError = document.getElementById("nameError");
+        let emailError = document.getElementById("emailError");
+        let isValid = true;
+
+        // Name validation (only letters and spaces)
+        if (!/^[A-Za-z\s]+$/.test(name)) {
+            nameError.textContent = "Name must contain only letters and spaces.";
+            isValid = false;
+        } else {
+            nameError.textContent = "";
+        }
+
+        // Email validation (default HTML5 validation is enough)
+        let emailPattern = /^[a-z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!email) {
+            emailError.textContent = "Email is required.";
+            isValid = false;
+        } else if (!emailPattern.test(email)) {
+            emailError.textContent = "Enter a valid email address.";
+            isValid = false;
+        } else {
+            emailError.textContent = "";
+        }
+
+        // Message validation
+        if (message === "") {
+            alert("Message cannot be empty.");
+            isValid = false;
+        }
+
+        if (isValid) {
+            alert("Submitted Successfully!");
+            document.getElementById("contactForm").reset();
+        }
+    });
+</script>
+
+</body>
+</html>
