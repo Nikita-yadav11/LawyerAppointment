@@ -6,11 +6,52 @@
     <title>About Us - Lawyer Appointment System</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
     <style>
         body {
             background-color: #F5F5EF;
             color: #1F2839;
             font-family: "Times New Roman", Times, serif;
+        }
+        .navbar {
+            background-color: #1F2839;
+            padding: 15px 0; /* Keep navbar height unchanged */
+            height: 100px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .navbar-brand img {
+            height: 180px; /* Increased logo size */
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar-nav .nav-link {
+            color: #F5F5EF;
+            font-weight: 500;
+            margin-left: 5px;
+            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+            padding: 12px 18px;
+            border-radius: 5px;
+            font-size: 1.2rem;
+        }
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            background-color: #B69D74;
+            color: #1F2839;
+        }
+        .navbar-toggler {
+            border-color: #B69D74;
+        }
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+        .contact-icon {
+            color: #F5F5EF;
+            font-size: 1.5rem;
+            margin-left: 15px;
+            transition: color 0.3s ease-in-out;
+        }
+        .contact-icon:hover {
+            color: #B69D74;
         }
         .about-section {
             text-align: center;
@@ -73,10 +114,93 @@
         .image-container img:hover {
             transform: scale(1.05);
         }
+        .footer {
+            background-color: #1F2839 !important;
+            color: #F5F5EF !important;
+            width: 100%;
+            padding: 20px 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .footer-link {
+            color: #F5F5EF !important;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease-in-out;
+            display: block; /* Ensures links stack vertically */
+        }
+
+        .footer-link:hover {
+            color: #B69D74 !important;
+        }
+
+        /* Social Icons */
+        .social-icon {
+            color: #B69D74;
+            font-size: 20px;
+            margin: 5px;
+            transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+
+        .social-icon:hover {
+            color: #F5F5EF;
+            transform: scale(1.2);
+        }
+
+        /* Responsive Fix */
+        @media (max-width: 768px) {
+            .footer .text-md-start, .footer .text-md-end {
+                text-align: center !important;
+            }
+            .footer-logo {
+                text-align: center;
+                margin-bottom: 10px;
+            }
+            .lawyer-links {
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
     </style>
 </head>
 <body>
 
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="../assets/images/logo1.png" alt="Website Logo"> <!-- Replace with your logo image path -->
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">  <!-- Align Nav Tabs to Right -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Lawyers</a> <!-- Redirects to Home -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact Us</a>
+                    </li>
+                </ul>
+                <a class="contact-icon" href="#"><i class="bi bi-person-circle"></i></a> <!-- Contact Icon -->
+            </div>
+        </div>
+    </nav>
+    
+<br><br><br>
     <!-- ✅ About Us Heading & Description ABOVE the Carousel -->
     <div class="container about-section">
         <h1 class="about-heading">About Us</h1>
@@ -175,6 +299,47 @@
             <a href="appointment.html" class="btn btn-lg" style="background-color: #B69D74; color: #fff;">Get Legal Help with Confidence</a>
         </div>
     </div>
-<br>
+<br><br><br><br><br><br><br><br><br><br>
+    <footer class="footer bg-dark text-light fixed-bottom">
+        <div class="container">
+            <div class="row text-center">
+                <!-- Logo -->
+                <div class="col-md-3 footer-logo">
+                    <img src="../assets/images/logo1.png" alt="Company Logo">
+                </div>
+    
+                <!-- Footer Links -->
+                <div class="col-md-3">
+                    <h5 class="text-uppercase mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="index.html#lawyer-list" class="footer-link">Lawyers</a></li>
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Lawyer Types -->
+                <div class="col-md-3 lawyer-links">
+                    <h5 class="text-uppercase mb-3">Lawyer Types</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Corporate Lawyer</a></li>
+                        <li><a href="#" class="footer-link">Family Lawyer</a></li>
+                        <li><a href="#" class="footer-link">Property Lawyer</a></li>
+                        <li><a href="#" class="footer-link">Criminal Lawyer</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Social Media Icons -->
+                <div class="col-md-3">
+                    <h5 class="text-uppercase mb-3">Follow Us</h5>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>  
