@@ -13,13 +13,45 @@
             font-family: "Times New Roman", Times, serif;
         }
         .about-section {
-            padding: 60px 20px;
             text-align: center;
+            padding: 40px 20px 20px; /* Adjust padding to space out elements */
         }
         .about-heading {
             color: #B69D74;
             font-size: 2.5rem;
             font-weight: bold;
+        }
+        .carousel-container {
+    width: 100vw; /* Full width of the viewport */
+    margin: 0 auto;
+}
+
+.carousel-item img {
+    width: 100vw; /* Full viewport width */
+    height: 500px; /* Adjust height as needed */
+    object-fit: cover; /* Ensures the image covers the entire area */
+}
+
+        .carousel-container p{
+            font-size: 1.5rem;
+        }
+        .carousel-item {
+            text-align: center;
+            background-color: #1F2839;
+            color: white;
+            padding: 60px 20px;
+            border-radius: 10px;
+        }
+        .carousel-item h3 {
+            color: #B69D74;
+        }
+      
+        .carousel-control-prev, .carousel-control-next {
+            background-color: rgba(31, 40, 57, 0.7);
+            width: 5%;
+        }
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            filter: invert(1);
         }
         .container-section {
             padding: 40px;
@@ -27,6 +59,9 @@
             border-radius: 10px;
             margin-bottom: 30px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .container-section p{
+            font-size: 1.5rem;
         }
         .image-container img {
             width: 100%;
@@ -38,44 +73,57 @@
         .image-container img:hover {
             transform: scale(1.05);
         }
-        .row {
-            display: flex;
-            align-items: center;
-        }
-        .image-container.third img {
-            object-position: top;
-        }
-        .lead {
-            color: #1F2839;
-        }
-        .btn-lg:hover {
-            background-color: #9B865E !important; /* Darker shade of button color */
-            color: #fff !important;
-            transition: 0.3s ease-in-out;
-        }
-        p {
-            font-size: 1.2rem;
-        }
-            .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
     </style>
 </head>
-<body onload="fadeInElements()">
-    <div class="container about-section fade-in">
-        <h2 class="about-heading">About Us</h2>
-        <p class="lead">Welcome to Kayda Mitra, your trusted partner in legal solutions. Our platform ensures seamless lawyer appointment scheduling, providing you access to expert legal advice at your convenience.</p>
-        
-        <div class="container-section fade-in">
+<body>
+
+    <!-- ✅ About Us Heading & Description ABOVE the Carousel -->
+    <div class="container about-section">
+        <h1 class="about-heading">About Us</h1>
+        <p class="lead">Welcome to Kayda Mitra, your trusted partner in legal solutions.</p>
+    </div>
+
+    <div id="topCarousel" class="carousel slide carousel-container" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <!-- Slide 1: Founder of the Website -->
+            <div class="carousel-item active">
+                <h3>Founder of Kayda Mitra</h3>
+                <p>Meet our visionary founder, dedicated to making legal services accessible and efficient for everyone.</p>
+                <img src="../assets/images/founder3.webp" alt="Founder">
+            </div>
+    
+            <!-- Slide 2: Team Image -->
+            <div class="carousel-item">
+                <h3>Our Amazing Team</h3>
+                <p>A passionate team working together to bring the best legal appointment system for you.</p>
+                <img src="../assets/images/team1.webp" alt="Team">
+            </div>
+    
+            <!-- Slide 3: History of Lawyer Appointment System -->
+            <div class="carousel-item">
+                <h3>History of Lawyer Appointment System</h3>
+                <p>Discover how digital transformation has revolutionized legal consultations and client-lawyer interactions.</p>
+                <img src="../assets/images/history.jpg" alt="History">
+            </div>
+        </div>
+    <br>
+        <!-- Carousel Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#topCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#topCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    
+    <!-- ✅ About Us Sections (Unchanged) -->
+    <div class="container">
+        <div class="container-section">
             <div class="row">
                 <div class="col-md-6 order-md-2">
-                    <h3>Our Mission</h3>
+                    <h3><b>Our Mission</b></h3>
                     <p>To connect clients with experienced lawyers effortlessly, ensuring timely and reliable legal assistance. Our mission is to make legal help accessible to everyone through a user-friendly interface and a network of skilled lawyers, providing seamless communication and support.</p>
                 </div>
                 <div class="col-md-6 order-md-1 image-container">
@@ -83,11 +131,11 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="container-section">
             <div class="row">
-                <div class="col-md-6 order-md-1 text-start ps-4">
-                    <h3 class="text-center">How It Works</h3>
+                <div class="col-md-6 order-md-1 image-container">
+                    <h3><b>How It Works</b></h3>
                     <p>Explore our network of verified lawyers.</p>
                     <p>Find and select a lawyer based on expertise.</p>
                     <p>Book a consultation at your preferred time.</p>
@@ -98,55 +146,35 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="container-section">
             <div class="row">
                 <div class="col-md-6 order-md-2">
-                    <h3>Our Network of Lawyers</h3>
-                    <p>We partner with a diverse range of experienced and certified legal professionals specializing in various fields of law. Our lawyers are committed to providing expert guidance and personalized legal solutions to meet client needs.</p>
+                    <h3><b>Our Network of Lawyers</b></h3>
+                    <p>We partner with a diverse range of experienced and certified legal professionals specializing in various fields of law.</p>
                 </div>
-                <div class="col-md-6 order-md-1 image-container third">
+                <div class="col-md-6 order-md-1 image-container">
                     <img src="../assets/images/third_image.jpg" alt="Our Network of Lawyers">
                 </div>
             </div>
         </div>
-        
+
         <div class="container-section">
             <div class="row">
                 <div class="col-md-6 order-md-1">
-                    <h3>Client Success Stories</h3>
-                    <p>Thousands of satisfied clients have successfully navigated their legal challenges with our trusted lawyer network. Their positive experiences and success stories inspire us to continue improving our services.</p>
+                    <h3><b>Client Success Stories</b></h3>
+                    <p>Thousands of satisfied clients have successfully navigated their legal challenges with our trusted lawyer network.</p>
                 </div>
                 <div class="col-md-6 order-md-2 image-container">
                     <img src="../assets/images/fourth.webp" alt="Client Success Stories">
                 </div>
             </div>
         </div>
-        
+
         <div class="text-center mt-5">
             <a href="appointment.html" class="btn btn-lg" style="background-color: #B69D74; color: #fff;">Get Legal Help with Confidence</a>
         </div>
     </div>
-    
-    <script>
-        document.querySelectorAll('.image-container img').forEach(img => {
-            img.addEventListener('mouseover', () => {
-                img.style.boxShadow = '5px 5px 15px rgba(0, 0, 0, 0.3)';
-            });
-            img.addEventListener('mouseout', () => {
-                img.style.boxShadow = 'none';
-            });
-        });
-    </script>
-    <script>
-        function fadeInElements() {
-            const elements = document.querySelectorAll('.fade-in');
-            elements.forEach((el, index) => {
-                setTimeout(() => {
-                    el.classList.add('visible');
-                }, index * 300);
-            });
-        }
-    </script>
+<br>
 </body>
-</html>
+</html>  
