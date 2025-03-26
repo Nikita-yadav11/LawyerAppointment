@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Lawyer Appointment System</title>
+        
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+        
+        <!-- Font Awesome -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+    
+        <style>
+            /* Global Styles */
+            html, body {
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+            }
+    
+            body {
+                font-family: "Times New Roman", Times, serif;
+                color: #1F2839;
+                background-color: #f5f5f5;
+                padding-top: 0px; /* Prevents navbar overlap */
+                flex: 1;
+            }
+    
+            /* Navbar Styling */
+            .navbar {
+                background-color: #1F2839;
+                padding: 15px 0;
+                height: 100px;
+            }
+            .navbar-brand img {
+                height: 80px;
+                width: auto;
+                object-fit: contain;
+            }
+            .navbar-nav .nav-link {
+                color: #F5F5EF;
+                font-weight: 500;
+                margin-left: 5px;
+                transition: 0.3s;
+                padding: 12px 18px;
+                border-radius: 5px;
+                font-size: 1.2rem;
+            }
+            .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+                background-color: #B69D74;
+                color: #1F2839;
+            }
+            .contact-icon {
+                color: #F5F5EF;
+                font-size: 1.5rem;
+                margin-left: 15px;
+                transition: 0.3s;
+            }
+            .contact-icon:hover {
+                color: #B69D74;
+            }
+    
+            /* Help Section */
+            .container {
+                margin: 50px auto;
+                max-width: 90%;
+                animation: fadeIn 1s ease-in-out;
+                flex: 1; /* Ensures content expands and pushes footer down */
+            }
+            .content-wrapper {
+                display: flex;
+                flex-wrap: wrap;
+                background: rgba(255, 255, 255, 0.9);
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                overflow: hidden;
+            }
+            .help-text, .image-container {
+                flex: 1;
+                padding: 20px;
+                min-width: 300px;
+            }
+            .help-section {
+                margin-bottom: 20px;
+                padding: 15px;
+                background: #f8f9fa;
+                border-left: 5px solid #B69D74;
+                border-radius: 5px;
+                transition: 0.3s;
+            }
+            .help-section:hover {
+                transform: translateX(5px);
+            }
+            .help-section h4 {
+                color: #B69D74;
+            }
+            .image-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #fff;
+            }
+            .image-container img {
+                width: 100%;
+                max-width: 700px;
+                max-height: 700px;
+                padding: 10px;
+                transition: 0.3s;
+            }
+            .image-container img:hover {
+                transform: scale(1.05);
+            }
+            .btn-custom {
+                background-color: #B69D74;
+                color: white;
+                padding: 10px 20px;
+                border-radius: 5px;
+                text-decoration: none;
+                display: inline-block;
+                margin-top: 20px;
+                transition: 0.3s;
+            }
+            .btn-custom:hover {
+                background-color: #9B865E;
+                transform: scale(1.05);
+            }
+    
+            /* Title Section */
+            .title-section {
+                text-align: center;
+                margin-bottom: 0px;
+                animation: fadeIn 1.5s ease-in-out;
+            }
+            .title-section h2 {
+                font-size: 36px;
+                font-weight: bold;
+                color: #B69D74;
+                font-family: 'Georgia', serif;
+            }
+            .title-section p {
+                font-size: 18px;
+                color: #555;
+            }
+    
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+           
+            /* Footer Styling */
+            .footer {
+                background-color: #1F2839 !important;
+                color: #F5F5EF !important;
+                width: 100%;
+                padding: 20px 0;
+                position: relative;
+                margin-top: auto;
+            }
+    
+            .footer-logo img {
+                max-width: 150px;
+                height: auto;
+            }
+    
+            .footer-link {
+                color: #F5F5EF !important;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s ease-in-out;
+                display: block;
+            }
+    
+            .footer-link:hover {
+                color: #B69D74 !important;
+            }
+    
+            /* Social Icons */
+            .social-icon {
+                color: #B69D74;
+                font-size: 20px;
+                margin: 5px;
+                transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+            }
+    
+            .social-icon:hover {
+                color: #F5F5EF;
+                transform: scale(1.2);
+            }
+    
+            /* Responsive Fix */
+            @media (max-width: 768px) {
+                .footer .text-md-start, .footer .text-md-end {
+                    text-align: center !important;
+                }
+                .footer-logo {
+                    text-align: center;
+                    margin-bottom: 10px;
+                }
+                .lawyer-links {
+                    text-align: center;
+                    margin-top: 10px;
+                }
+            }
+       
+        </style>
+    </head>
+    <body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#"><img src="../assets/images/logo1.png" alt="Website Logo"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="home.html">Lawyers</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+            </ul>
+            <a class="contact-icon" href="#"><i class="bi bi-person-circle"></i></a>
+        </div>
+    </div>
+</nav>
+
+<!-- Help Section -->
+<div class="title-section" style="margin-top: 120px;">
+    <h2>Need Help?</h2>
+    <p>Find answers to common questions about lawyer appointments, legal consultations, and our services.</p>
+</div>
+
+<div class="container">
+    <div class="content-wrapper">
+        <div class="help-text">
+            <div class="help-section"><h4>Booking an Appointment</h4><p>Select a lawyer and choose a suitable time slot.</p></div>
+            <div class="help-section"><h4>Our Services</h4><p>We provide legal consultations, document reviews, and representation.</p></div>
+            <div class="help-section"><h4>Contacting a Lawyer</h4><p>Reach out via email, phone, or our website.</p></div>
+            <div class="help-section"><h4>Fees and Payment</h4><p>We accept credit cards, bank transfers, and online payments.</p></div>
+            <a href="contact.html" class="btn btn-custom">Contact Support</a>
+        </div>
+        <div class="image-container">
+            <img src="../assets/images/help.webp" alt="Help Desk">
+        </div>
+    </div>
+</div>
+
+<footer class="footer bg-dark text-light fixed-bottom">
+    <div class="container">
+        <div class="row text-center">
+            <!-- Logo -->
+            <div class="col-md-3 footer-logo">
+                <img src="../assets/images/logo1.png" alt="Company Logo">
+            </div>
+
+            <!-- Footer Links -->
+            <div class="col-md-3">
+                <h5 class="text-uppercase mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="footer-link">Home</a></li>
+                    <li><a href="index.html#lawyer-list" class="footer-link">Lawyers</a></li>
+                    <li><a href="#" class="footer-link">About Us</a></li>
+                    <li><a href="#" class="footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Lawyer Types -->
+            <div class="col-md-3 lawyer-links">
+                <h5 class="text-uppercase mb-3">Lawyer Types</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Corporate Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Family Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Property Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Criminal Lawyer</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div class="col-md-3">
+                <h5 class="text-uppercase mb-3">Follow Us</h5>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
