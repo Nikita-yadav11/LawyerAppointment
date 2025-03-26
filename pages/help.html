@@ -32,40 +32,91 @@
                 flex: 1;
             }
     
-            /* Navbar Styling */
             .navbar {
-                background-color: #1F2839;
-                padding: 15px 0;
-                height: 100px;
-            }
-            .navbar-brand img {
-                height: 80px;
-                width: auto;
-                object-fit: contain;
-            }
-            .navbar-nav .nav-link {
-                color: #F5F5EF;
-                font-weight: 500;
-                margin-left: 5px;
-                transition: 0.3s;
-                padding: 12px 18px;
-                border-radius: 5px;
-                font-size: 1.2rem;
-            }
-            .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
-                background-color: #B69D74;
-                color: #1F2839;
-            }
-            .contact-icon {
-                color: #F5F5EF;
-                font-size: 1.5rem;
-                margin-left: 15px;
-                transition: 0.3s;
-            }
-            .contact-icon:hover {
-                color: #B69D74;
-            }
-    
+            background-color: #1F2839;
+            padding: 15px 0; 
+            height: 100px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .navbar-brand img {
+            height: 180px; 
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar-nav .nav-link {
+            color: #F5F5EF;
+            font-weight: 500;
+            margin-left: 5px;
+            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+            padding: 12px 18px;
+            border-radius: 5px;
+            font-size: 1.2rem;
+        }
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            background-color: #B69D74;
+            color: #1F2839;
+        }
+        .navbar-toggler {
+            border-color: #B69D74;
+        }
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+        .contact-icon {
+            color: #F5F5EF;
+            font-size: 1.5rem;
+            margin-left: 15px;
+            transition: color 0.3s ease-in-out;
+        }
+        .contact-icon:hover {
+            color: #B69D74;
+        }
+        /* Mobile view adjustments */
+@media (max-width: 991px) {
+    .navbar-nav {
+        text-align: center;
+        width: 100%;
+    }
+
+    .navbar-nav .nav-item {
+        width: 100%;
+    }
+
+    .navbar-nav .nav-link {
+        display: block;
+        margin: 5px 0;
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .contact-icon {
+        display: block;
+        text-align: center;
+        margin: 10px auto;
+    }
+
+    .navbar-brand img {
+        height: 60px; /* Adjust logo size for mobile */
+    }
+
+    .navbar-toggler {
+        border: none;
+        outline: none;
+    }
+
+    .navbar-toggler-icon {
+        filter: invert(1);
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Ensure navbar collapses properly */
+    .navbar-collapse {
+        background-color: #1F2839;
+        padding: 10px;
+    }
+}
             /* Help Section */
             .container {
                 margin: 50px auto;
@@ -221,11 +272,11 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="home.html">Lawyers</a></li>
                 <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                 <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
-                <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+                <li class="nav-item"><a class="nav-link active" href="help.html">Help</a></li>
             </ul>
             <a class="contact-icon" href="#"><i class="bi bi-person-circle"></i></a>
         </div>
