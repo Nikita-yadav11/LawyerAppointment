@@ -1,10 +1,9 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LawMent - Login & Forgot Password</title>
+    <title>LawMent - Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
@@ -13,48 +12,148 @@
             background: url('https://t4.ftcdn.net/jpg/04/08/71/09/360_F_408710918_Vz4Q4CAQekBWkjAbWmwDychvqDJlLtLh.jpg') center/cover no-repeat;
             height: 100vh;
         }
-        .navbar-custom {
-            background-color: #4b5b77;
-            font-family: "Times New Roman", serif;
+
+        /* Navbar */
+        .navbar {
+            background-color: #1F2839;
+            padding: 15px 0;
+            position: relative;
+            z-index: 1000;
+            height: 80px;
         }
-        .navbar-custom .nav-link {
-            color: #a74141;
-            font-weight: bold;
+
+        .navbar-brand img {
+            height: 100px;
+            width: 100px;
         }
-        .navbar-custom .nav-link:hover {
-            color: #B69D74;
+
+        .navbar-nav .nav-link {
+            color: #F5F5EF;
+            font-weight: 500;
+            margin-left: 10px;
+            transition: all 0.3s ease-in-out;
+            font-size: 1.1rem;
         }
+
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            background-color: #B69D74;
+            color: #1F2839;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-brand img {
+                height: 60px;
+                width: 60px;
+            }
+            .navbar {
+                padding: 10px 0;
+            }
+        }
+
+        /* Card Styling */
         .card {
             border-radius: 10px;
             background: #FAF3D3;
             padding: 30px;
             box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
         }
+
         .custom-btn {
-            background-color: #B69d74;
+            background-color: #B69D74;
             color: white;
             border: none;
         }
+
         .custom-btn:hover {
             background-color: #8C7A5B;
         }
-        .forgot-container {
-            max-width: 400px;
-            background: #e9cfa6;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
-        }
         .btn-reset {
-            background-color: #8C7A5B;
-            border: none;
-            color: white;
+    background-color: #B69D74;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.btn-reset:hover {
+    background-color: #8C7A5B;
+    color: white;
+}
+
+
+        /* Footer */
+        .footer {
+            background-color: #1F2839;
+            color: #F5F5EF;
+            width: 100%;
+            padding: 20px 0;
+            position: relative;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-link {
+            color: #F5F5EF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .footer-link:hover {
+            color: #B69D74;
+        }
+
+        .social-icon {
+            color: #B69D74;
+            font-size: 20px;
+            margin: 5px;
+            transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+
+        .social-icon:hover {
+            color: #F5F5EF;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .footer .text-md-start, .footer .text-md-end {
+                text-align: center !important;
+            }
+            .footer-logo {
+                text-align: center;
+                margin-bottom: 10px;
+            }
         }
     </style>
 </head>
 <body>
-   
 
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="file:///C:/Users/Admin/Documents/GitHub/LawyerAppointmentSystem/assets/images/logo1.png" alt="Website Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Lawyers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+                </ul>
+                <a class="contact-icon" href="#"><i class="bi bi-person-circle"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
     <div class="container d-flex justify-content-center align-items-center min-vh-100">
         <div class="card p-4 shadow-lg" style="width: 400px;">
             <h3 class="text-center mb-4">Login</h3>
@@ -75,13 +174,14 @@
                 </div>
                 <button type="submit" class="btn custom-btn w-100">Login</button>
                 <div class="text-center mt-3">
-                    <a href="#forgot" class="text-danger" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot Password?</a> | 
+                    <a href="#" class="text-danger" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot Password?</a> |
                     <a href="#" class="text-danger">Create New Account</a>
                 </div>
             </form>
         </div>
     </div>
 
+    <!-- Forgot Password Modal -->
     <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -103,99 +203,57 @@
         </div>
     </div>
 
-    <script>
-        document.getElementById("forgotPasswordForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-            let email = document.getElementById("resetEmail").value;
-            if (email === "") {
-                alert("Please enter your email.");
-                return;
-            }
-            alert("A password reset link has been sent to " + email);
-        });
-    </script>
+    <!-- Footer -->
+    <footer class="footer mt-4">
+        <div class="container text-center">
+            <div class="container" >
+                <div class="row text-center">
+                    <!-- Logo -->
+                    <div class="col-md-3 footer-logo">
+                        <a class="navbar-brand" href="#">
+                            <img src="file:///C:/Users/Admin/Documents/GitHub/LawyerAppointmentSystem/assets/images/logo1.png" alt="Website Logo">
+                        </a>
+                        
+                    </div>
+        
+                    <!-- Footer Links -->
+                    <div class="col-md-3">
+                        <h5 class="text-uppercase mb-3">Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="footer-link">Home</a></li>
+                            <li><a href="index.html#lawyer-list" class="footer-link">Lawyers</a></li>
+                            <li><a href="#" class="footer-link">About Us</a></li>
+                            <li><a href="#" class="footer-link">Contact Us</a></li>
+                        </ul>
+                    </div>
+        
+                    <!-- Lawyer Types -->
+                    <div class="col-md-3 lawyer-links">
+                        <h5 class="text-uppercase mb-3">Lawyer Types</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="footer-link">Corporate Lawyer</a></li>
+                            <li><a href="#" class="footer-link">Family Lawyer</a></li>
+                            <li><a href="#" class="footer-link">Property Lawyer</a></li>
+                            <li><a href="#" class="footer-link">Criminal Lawyer</a></li>
+                        </ul>
+                    </div>
+        
+                    <!-- Social Media Icons -->
+                    <div class="col-md-3">
+                        <h5 class="text-uppercase mb-3">Follow Us</h5>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <p>&copy; 2025 created by Telphatech Team.</p>
+           
+        </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-=======
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lawyer Login</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <style>
-        /* Set Font to Times New Roman */
-        body { 
-            font-family: "Times New Roman", Times, serif;
-            background: url('https://t4.ftcdn.net/jpg/04/08/71/09/360_F_408710918_Vz4Q4CAQekBWkjAbWmwDychvqDJlLtLh.jpg') center/cover no-repeat;
-            height: 100vh;
-            width: 100%;
-        }
-       
-        
-       
-        /* Centered Login Form */
-        .login-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-        .card {
-            border-radius: 10px;
-            background: #FAF3D3;
-            padding: 30px;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-            width: 400px;
-        }
-        /* Custom Login Button */
-        .custom-btn {
-            background-color: #9F8662;
-            color: white;
-            border: none;
-        } 
-        .custom-btn:hover {
-            background-color: #9F8662;
-        }
-    </style>
-</head>
-<body>
-   
-    <!-- Login Form -->
-    <div class="container login-container">
-        <div class="card">
-            <h3 class="text-center mb-4">Login</h3>
-            <form>
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="fa fa-envelope"></i></span>
-                        <input type="email" class="form-control" placeholder="Enter your email">
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                        <input type="password" class="form-control" placeholder="Enter your password">
-                    </div>
-                </div>
-                <button type="submit" class="btn custom-btn w-100">Login</button>
-                <div class="text-center mt-3">
-                    <a href="forgot.html" class="text-danger">Forgot Password?</a> | 
-                    <a href="#" class="text-danger">Create New Account</a>
-                </div>
-            </form>
-        </div>
-    </div>
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
->>>>>>> e2ded776de1104314113b40bec864d20c9a5f916
