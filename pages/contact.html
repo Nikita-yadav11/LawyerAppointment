@@ -1,208 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | Lawyer Appointment</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+
     <style>
         body {
             font-family: "Times New Roman", serif;
             background-color: #F5F5EF;
             color: #1F2839;
         }
-        .contact-section {
-            padding: 50px 0;
-        }
-        .contact-info, .contact-form {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        .btn-custom {
-            background-color: #B69D74;
-            color: white;
-            border-radius: 5px;
-            padding: 10px 20px;
-            font-family: "Times New Roman", serif;
-        }
-        .btn-custom:hover {
-            background-color: #A0805F;
-        }
+
+        /* Navbar */
         .navbar {
             background-color: #1F2839;
-        }
-        .navbar-brand, .nav-link {
-            color: white !important;
-            font-family: "Times New Roman", serif;
-        }
-        .footer {
-            background-color: #1F2839;
-            color: white;
             padding: 15px 0;
+            position: relative;
+            z-index: 1000;
+            height:80px;
         }
-        h2, h4, p, label, input, textarea, .error {
+
+        .navbar-brand img {
+            height: 100px; 
+            width: 100px; /* Adjust width accordingly */
+            margin-left:0;
+           
+        }
+        
+
+        .navbar-nav .nav-link {
+            color: #F5F5EF;
+            font-weight: 500;
+            margin-left: 10px;
+            transition: all 0.3s ease-in-out;
+            padding: 10px 0;
+            border-radius: 5px;
+            font-size: 1.1rem;
+        }
+
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            background-color: #B69D74;
             color: #1F2839;
-            font-family: "Times New Roman", serif;
         }
-        .error {
-            color: red;
-            font-size: 14px;
+        @media (max-width: 768px) {
+            .navbar-brand img {
+                height: 60px; /* Reduce size */
+                width: 60px;
+            }
+            .navbar {
+                padding: 10px 0; /* Adjust padding */
+            }
         }
-        .icon {
-            color: #B69D74; 
-            margin-right: 8px;
+        .contact-icon {
+            color: #F5F5EF;
+            font-size: 1.5rem;
+            margin-left: 15px;
+            transition: color 0.3s ease-in-out;
         }
-        /* Chat Box Styling */
-        .chat-box {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 300px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-            display: none;
-            flex-direction: column;
+        .contact-icon:hover {
+            color: #B69D74;
         }
-        .chat-header {
-            background: #1F2839;
+
+        /* Hero Image Section */
+        .hero {
+            position: relative;
+            height: 300px;
+            background: url('../assets/images/contact.jpg') no-repeat center center/cover;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(255, 255, 255, 0.2));
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 20%;
+            left: 40%;
+            transform: translate(-50%, -50%);
             color: white;
-            padding: 10px;
-            text-align: center;
+            font-size: 3.1rem;
             font-weight: bold;
-            border-top-left-radius: 10px;
-            border-top-right-radius: 10px;
+            font-family: "Times New Roman", serif;
+            animation: fadeInUp 1.2s ease-out forwards;
+            opacity: 0;
+            text-align: center;
+            
         }
-        .chat-body {
-            padding: 10px;
-            height: 200px;
-            overflow-y: auto;
+
+        .hero-text p {
+            font-size: 1.2rem;
+            font-weight: normal;
+            margin-top: 10px;
+            animation: fadeInUp 1.5s ease-out forwards;
+            opacity: 0;
         }
-        .chat-input {
-            padding: 10px;
-            display: flex;
-            border-top: 1px solid #ddd;
-        }
-        .chat-input input {
-            flex: 1;
-            padding: 5px;
-            border: none;
-            outline: none;
-        }
-        .chat-input button {
-            background: #B69D74;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            cursor: pointer;
-        }
-        .chat-message {
-            margin-bottom: 10px;
-        }
-        .user-message {
-            text-align: right;
-            color: #1F2839;
-        }
-        .bot-message {
-            text-align: left;
-            color: #1F2839;
-        }
+       
+       /* Animation for Legal Assistance Text - Fade In Only */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.legal-assistance-text {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out 1s forwards;
+}
+
+/* Contact Section Styling */
+.contact-section {
+    padding: 60px 0;
+}
+
+/* Contact Info & Form Container */
+.contact-info, .contact-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Icons Styling */
+.contact-info h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1F2839;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info h4 i {
+    font-size: 1.5rem;
+    color: #B69D74;
+    margin-right: 10px;
+}
+
+/* Contact Form Fields */
+.contact-form label {
+    font-weight: bold;
+    color: #1F2839;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+/* Custom Submit Button */
+.btn-custom {
+    background-color: #B69D74;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: #aa8b58;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .contact-info, .contact-form {
+        margin-bottom: 20px;
+    }
+}
+
+.footer {
+    background-color: #1F2839 !important;
+    color: #F5F5EF !important;
+    width: 100%;
+    padding: 20px 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+
+.footer-logo img {
+    max-width: 150px;
+    height: auto;
+}
+
+.footer-link {
+    color: #F5F5EF !important;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+    display: block; /* Ensures links stack vertically */
+}
+
+.footer-link:hover {
+    color: #B69D74 !important;
+}
+
+/* Social Icons */
+.social-icon {
+    color: #B69D74;
+    font-size: 20px;
+    margin: 5px;
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.social-icon:hover {
+    color: #F5F5EF;
+    transform: scale(1.2);
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .footer .text-md-start, .footer .text-md-end {
+        text-align: center !important;
+    }
+    .footer-logo {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .lawyer-links {
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+
+.footer {
+    background-color: #1F2839 !important;
+    color: #F5F5EF !important;
+    width: 100%;
+    padding: 20px 0;
+    position: relative;
+    bottom: 0;
+    left: 0;
+}
+
+.footer-logo img {
+    max-width: 150px;
+    height: auto;
+}
+
+.footer-link {
+    color: #F5F5EF !important;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+    display: block; /* Ensures links stack vertically */
+}
+
+.footer-link:hover {
+    color: #B69D74 !important;
+}
+
+/* Social Icons */
+.social-icon {
+    color: #B69D74;
+    font-size: 20px;
+    margin: 5px;
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.social-icon:hover {
+    color: #F5F5EF;
+    transform: scale(1.2);
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+    .footer .text-md-start, .footer .text-md-end {
+        text-align: center !important;
+    }
+    .footer-logo {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .lawyer-links {
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+
+
     </style>
 </head>
 <body>
 
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="../assets/images/logo1.png" alt="Website Logo"> <!-- Replace with your logo image path -->
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">  <!-- Align Nav Tabs to Right -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Lawyers</a> <!-- Redirects to Home -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact Us</a>
+                    </li>
+                </ul>
+                <a class="contact-icon" href="#"><i class="bi bi-person-circle"></i></a> <!-- Contact Icon -->
+            </div>
+        </div>
+    </nav>
+
+<!-- Hero Section -->
+ <center>
+<section class="hero">
+    <div class="hero-text">
+        Contact Us
+        <p>We would love to hear from you</p>
+    </div>
+</section>
+</center>
+
+<!-- Legal Assistance Text -->
+<div class="legal-assistance-text">
+    Looking for Legal Assistance?<br>
+    Please select your area of legal interest below. A representative will contact you shortly after receiving your request.
+</div>
+
 <!-- Contact Section -->
 <section class="contact-section">
     <div class="container">
-        <h2 class="text-center mb-4"><b>Contact Us</b></h2>
+        <h2 class="text-center mb-4"><b>Get in Touch</b></h2>
         <p class="text-center text-muted">Reach out for assistance. We're here to help!</p>
 
-        <div class="row mt-5">
+        <div class="row mt-5 d-flex align-items-start">
             <!-- Contact Info -->
             <div class="col-md-5">
-                <div class="contact-info">
-                    <h4><i class="bi bi-geo-alt icon"></i> Office Location</h4>
+                <div class="contact-info p-4 shadow rounded bg-white">
+                    <h4 class="mb-3"><i class="bi bi-geo-alt icon"></i> Office Location</h4>
                     <p>123 Legal Street, City, Country</p>
 
-                    <h4><i class="bi bi-telephone icon"></i> Phone</h4>
+                    <h4 class="mt-4"><i class="bi bi-telephone icon"></i> Phone</h4>
                     <p>+1 234 567 890</p>
 
-                    <h4><i class="bi bi-envelope icon"></i> Email</h4>
+                    <h4 class="mt-4"><i class="bi bi-envelope icon"></i> Email</h4>
                     <p>support@lawyerappointment.com</p>
-
-                    <h4><i class="bi bi-chat-dots icon"></i> Live Chat</h4>
-                    <p><button class="btn btn-custom" onclick="openChat()">Start Chat</button></p>
                 </div>
-                <br>
-                
-           
-
-            <!-- Chat Box -->
-<div class="chat-box" id="chatBox">
-    <div class="chat-header">Live Chat <button onclick="closeChat()" style="float:right; background:none; border:none; color:white;">X</button></div>
-    <div class="chat-body" id="chatBody">
-        <p class="bot-message">Hello! How can we assist you today?</p>
-    </div>
-    <div class="chat-input">
-        <input type="text" id="chatInput" placeholder="Type your message...">
-        <button onclick="sendMessage()">Send</button>
-    </div>
-</div>
-</div>
-
-<script>
-    function openChat() {
-        document.getElementById("chatBox").style.display = "flex";
-    }
-    
-    function closeChat() {
-        document.getElementById("chatBox").style.display = "none";
-    }
-    
-    function sendMessage() {
-        let inputField = document.getElementById("chatInput");
-        let message = inputField.value.trim();
-        let chatBody = document.getElementById("chatBody");
-        
-        if (message !== "") {
-            chatBody.innerHTML += `<p class='user-message'>${message}</p>`;
-            inputField.value = "";
-            setTimeout(() => {
-                let response = "I'm here to assist you!";
-                if (message.toLowerCase().includes("appointment")) {
-                    response = "You can book an appointment on our website.";
-                } else if (message.toLowerCase().includes("lawyer")) {
-                    response = "We have expert lawyers ready to assist you.";
-                } else if (message.toLowerCase().includes("fees")) {
-                    response = "Our fees vary depending on the case. Please contact us for details.";
-                } else if (message.toLowerCase().includes("working hours")) {
-                    response = "Our office is open from 9 AM to 6 PM, Monday to Friday.";
-                } else if (message.toLowerCase().includes("services")) {
-                    response = "We offer legal consultations, case handling, and document review services.";
-                }
-                chatBody.innerHTML += `<p class='bot-message'>${response}</p>`;
-                chatBody.scrollTop = chatBody.scrollHeight;
-            }, 1000);
-        }
-    }
-</script>
-
+            </div>
 
             <!-- Contact Form -->
             <div class="col-md-7">
-                <div class="contact-form">
-                    <h4>Send Us a Message</h4>
+                <div class="contact-form p-4 shadow rounded bg-white">
+                    <h4 class="mb-3">Send Us a Message</h4>
                     <form id="contactForm">
                         <div class="mb-3">
                             <label for="name" class="form-label">Your Name</label>
                             <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
-                            <div class="error" id="nameError"></div>
                         </div>
                         <div class="mb-3">
                             <label for="email" class="form-label">Your Email</label>
                             <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
-                            <div class="error" id="emailError"></div>
                         </div>
                         <div class="mb-3">
                             <label for="message" class="form-label">Your Message</label>
@@ -215,51 +406,47 @@
         </div>
     </div>
 </section>
+<footer class="footer" >
+    <div class="container" >
+        <div class="row text-center">
+            <!-- Logo -->
+            <div class="col-md-3 footer-logo">
+                <img src="../assets/images/logo1.png" alt="Company Logo">
+            </div>
 
+            <!-- Footer Links -->
+            <div class="col-md-3">
+                <h5 class="text-uppercase mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="footer-link">Home</a></li>
+                    <li><a href="index.html#lawyer-list" class="footer-link">Lawyers</a></li>
+                    <li><a href="#" class="footer-link">About Us</a></li>
+                    <li><a href="#" class="footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Lawyer Types -->
+            <div class="col-md-3 lawyer-links">
+                <h5 class="text-uppercase mb-3">Lawyer Types</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Corporate Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Family Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Property Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Criminal Lawyer</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div class="col-md-3">
+                <h5 class="text-uppercase mb-3">Follow Us</h5>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        let name = document.getElementById("name").value.trim();
-        let email = document.getElementById("email").value.trim();
-        let message = document.getElementById("message").value.trim();
-        let nameError = document.getElementById("nameError");
-        let emailError = document.getElementById("emailError");
-        let isValid = true;
-
-        // Name validation (only letters and spaces)
-        if (!/^[A-Za-z\s]+$/.test(name)) {
-            nameError.textContent = "Name must contain only letters and spaces.";
-            isValid = false;
-        } else {
-            nameError.textContent = "";
-        }
-
-        // Email validation (default HTML5 validation is enough)
-        let emailPattern = /^[a-z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        if (!email) {
-            emailError.textContent = "Email is required.";
-            isValid = false;
-        } else if (!emailPattern.test(email)) {
-            emailError.textContent = "Enter a valid email address.";
-            isValid = false;
-        } else {
-            emailError.textContent = "";
-        }
-
-        // Message validation
-        if (message === "") {
-            alert("Message cannot be empty.");
-            isValid = false;
-        }
-
-        if (isValid) {
-            alert("Submitted Successfully!");
-            document.getElementById("contactForm").reset();
-        }
-    });
-</script>
-
 </body>
 </html>
