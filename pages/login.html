@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawyer Login</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Set Font to Times New Roman */
+        body { 
+            font-family: "Times New Roman", Times, serif;
+            background: url('https://t4.ftcdn.net/jpg/04/08/71/09/360_F_408710918_Vz4Q4CAQekBWkjAbWmwDychvqDJlLtLh.jpg') center/cover no-repeat;
+            height: 100vh;
+            width: 100%;
+        }
+       
+        
+       
+        /* Centered Login Form */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .card {
+            border-radius: 10px;
+            background: #FAF3D3;
+            padding: 30px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            width: 400px;
+        }
+        /* Custom Login Button */
+        .custom-btn {
+            background-color: #9F8662;
+            color: white;
+            border: none;
+        } 
+        .custom-btn:hover {
+            background-color: #9F8662;
+        }
+    </style>
+</head>
+<body>
+   
+    <!-- Login Form -->
+    <div class="container login-container">
+        <div class="card">
+            <h3 class="text-center mb-4">Login</h3>
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                        <input type="email" class="form-control" placeholder="Enter your email">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                        <input type="password" class="form-control" placeholder="Enter your password">
+                    </div>
+                </div>
+                <button type="submit" class="btn custom-btn w-100">Login</button>
+                <div class="text-center mt-3">
+                    <a href="forgot.html" class="text-danger">Forgot Password?</a> | 
+                    <a href="#" class="text-danger">Create New Account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
