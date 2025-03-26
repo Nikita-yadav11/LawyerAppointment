@@ -5,46 +5,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lawyer Appointment System</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Font Awesome for Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
     <style>
         body{
             font-family: 'Times New Roman', Times, serif;
         }
-        .header { 
-    margin-top: 50px;
-    background: linear-gradient(rgba(31, 40, 57, 0.8), rgba(31, 40, 57, 0.8)), 
-                url('../assets/images/ai-generated-8866846_1280.jpg') no-repeat center center; 
-    background-size: 100%;
-    color: #F5F5EF; 
-    padding: 180px;
-    text-align: center;
-    border-radius: 10px;
-    animation: slowZoom 8s ease-in-out forwards;
-}
-
-@keyframes slowZoom {
-    0% {
-        background-size: 100%;
+        /* Custom Navbar Styling */
+        .navbar {
+            background-color: #1F2839;
+            padding: 15px 0; 
+            height: 100px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .navbar-brand img {
+            height: 180px; 
+            width: auto;
+            object-fit: contain;
+        }
+        .navbar-nav .nav-link {
+            color: #F5F5EF;
+            font-weight: 500;
+            margin-left: 5px;
+            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+            padding: 12px 18px;
+            border-radius: 5px;
+            font-size: 1.2rem;
+        }
+        .navbar-nav .nav-link:hover, 
+        .navbar-nav .nav-link.active {
+            background-color: #B69D74;
+            color: #1F2839;
+        }
+        .navbar-toggler {
+            border-color: #B69D74;
+        }
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+        .contact-icon {
+            color: #F5F5EF;
+            font-size: 1.5rem;
+            margin-left: 15px;
+            transition: color 0.3s ease-in-out;
+        }
+        .contact-icon:hover {
+            color: #B69D74;
+        }
+        /* Mobile view adjustments */
+@media (max-width: 991px) {
+    .navbar-nav {
+        text-align: center;
+        width: 100%;
     }
-    100% {
-        background-size: 110%;
+
+    .navbar-nav .nav-item {
+        width: 100%;
+    }
+
+    .navbar-nav .nav-link {
+        display: block;
+        margin: 5px 0;
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .contact-icon {
+        display: block;
+        text-align: center;
+        margin: 10px auto;
+    }
+
+    .navbar-brand img {
+        height: 60px; /* Adjust logo size for mobile */
+    }
+
+    .navbar-toggler {
+        border: none;
+        outline: none;
+    }
+
+    .navbar-toggler-icon {
+        filter: invert(1);
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Ensure navbar collapses properly */
+    .navbar-collapse {
+        background-color: #1F2839;
+        padding: 10px;
     }
 }
         .lawyer-card { margin-bottom: 20px; transition: transform 0.3s ease-in-out; }
         .lawyer-card:hover { transform: scale(1.08); }
         .testimonial-slider { max-width: 600px; margin: auto; }
         .btn-primary { background-color: #B69D74; border: none; }
-        .btn-primary:hover { background-color: #8C7A5B; }
-        .container { margin-top: 50px; background: rgba(255, 255, 255, 0.8); padding: 20px; border-radius: 10px; }
+        .btn-primary:hover { background-color: #F5F5EF; color: #1F2839; }
         .lawyer-img { width: 100%; height: 200px; object-fit: cover; }
-        
+        /* Info Container - Aligns all three sections horizontally */
+.info-container {
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-around; 
+    gap: 20px; 
+    margin-bottom: 15px;
+}
+
+/* Large Numbers */
+.info span {
+    font-size: 24px;
+    font-weight: bold;
+    color: #B69D74;
+    display: block;
+    text-align: center;
+}
+
+/* Small Descriptive Text */
+.info p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1F2839;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin: 0;
+    text-align: center;
+}
+
+/* Make sure content is responsive */
+@media (max-width: 768px) {
+    .info-container {
+        flex-direction: column; 
+        gap: 10px;
+    }
+}
+.modal-body .info-container p{
+    color: #F5F5EF;
+}
+.modal-footer .btn-secondary{
+    background-color: #B69D74; border: none;
+}
+.btn-secondary:hover { background-color: #F5F5EF; color: #1F2839; }
+.lawyer-modal-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .btn-primary, .btn-info {
+        width: 100%;
+    }
+    
+    .lawyer-img {
+        height: 200px;
+    }
+}
         /* Carousel Styling */
         #lawyerCarousel {
-            max-width: 990px;
+            max-width: 100%;
             width:100%;
-            max-height: 800px;
+            max-height: 100%;
+            height:400px;
             margin: 40px auto;
             border-radius: 10px;
             overflow: hidden;
+            background-color: #B69D74;
             box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
         }
 
@@ -54,14 +191,15 @@
 
         .carousel-inner img {
             width: 100%;
-            height: 300px; 
+            height: 400px; 
             object-fit: contain; 
             border-radius: 10px;
         }
         .carousel-caption {
             top: 10%;
             left: 10%;
-            margin-bottom: 30px;
+            margin-top: 50px;
+            margin-bottom: 0px;
             color: #1F2839;
             max-width: 50%;
             text-align: center;
@@ -105,16 +243,261 @@
         .carousel-indicators .active {
             background-color: #8C7A5B;
         }
+        /* General Mobile Optimizations */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    /* Navigation Bar */
+    .navbar-nav {
+        text-align: center;
+    }
+    .navbar-toggler {
+        border: none;
+    }
+    /* Lawyer Cards */
+    .lawyer-card {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .lawyer-img {
+        height: 150px;
+    }
+    .card-body {
+        text-align: center;
+    }
+    .btn-primary {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+    /* Search & Filter */
+    .row.mb-4 {
+        flex-direction: column;
+    }
+    #search, #filter {
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+@media (max-width: 768px) {
+    /* Carousel Adjustments */
+    #lawyerCarousel {
+        height: 250px;
+    }
+    .carousel-inner img {
+        height: 250px;
+        object-fit: cover;
+    }
+    
+    /* Carousel Caption Fix for Mobile */
+    .carousel-caption {
+        max-width: 90%;
+        font-size: 12px;
+        padding: 10px;
+        color: #F5F5EF;
+        border-radius: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        text-align: center;
+        position: absolute;
+    }
+
+    .carousel-caption h1 {
+        font-size: 16px;
+        margin-top: 100px; 
+        font-weight: bold;
+    }
+    
+    .carousel-caption p {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .one, .two, .three {
+        margin: 0 auto;
+    }
+}
+/* Footer Styling */
+.footer {
+            background-color: #1F2839 !important;
+            color: #F5F5EF !important;
+            width: 100%;
+            max-width: 100%;
+            padding: 20px 0;
+            position: absolute;
+            left:0;
+        }
+        .footer-logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .footer-link {
+            color: #F5F5EF !important;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease-in-out;
+            display: block; /* Ensures links stack vertically */
+        }
+
+        .footer-link:hover {
+            color: #B69D74 !important;
+        }
+
+        /* Social Icons */
+        .social-icon {
+            color: #B69D74;
+            font-size: 20px;
+            margin: 5px;
+            transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+
+        .social-icon:hover {
+            color: #F5F5EF;
+            transform: scale(1.2);
+        }
+
+        /* Responsive Fix */
+        @media (max-width: 768px) {
+            .footer .text-md-start, .footer .text-md-end {
+                text-align: center !important;
+            }
+            .footer-logo {
+                text-align: center;
+                margin-bottom: 10px;
+            }
+            .lawyer-links {
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
+        .modal-content {
+            background: rgba(77, 89, 110, 0.673);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        .modal-header {
+            border-bottom: none;
+            text-align: center;
+        }
+        .modal-footer {
+            border-top: none;
+        }
+        .form-control::placeholder {
+            color: #aaa7a7; 
+        }
+        .btn-light {
+            background-color: #b69d74;
+            border: none;
+            color: #fffefe;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-light:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            background-color: #fcfcfc;
+            color: #070707;
+        }
+        @media (max-width: 576px) { 
+    .modal-dialog {
+        max-width: 90%; 
+        margin: auto;
+    }
+    .modal-content {
+        padding: 10px; 
+    }
+    .form-control {
+        font-size: 16px;
+        padding: 10px; 
+    }
+    .btn-light {
+        font-size: 18px; 
+        padding: 12px; 
+    }
+    .modal-header h2 {
+        font-size: 22px;
+    }
+}
     </style>
 </head>
 <body>
-    
-    <!-- Include Navigation Bar -->
-    <div id="navbar-placeholder"></div>
-    
-    <div class="text-left mb-4 header">
-        <h1>Kayda Mitra</h1>
-        <p>Find the best lawyer for your legal needs.</p>
+    <!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="../assets/images/logo1.png" alt="Website Logo"> <!-- Replace with your logo image path -->
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">  <!-- Align Nav Tabs to Right -->
+                <li class="nav-item">
+                    <a class="nav-link active" href="../pages/home.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#lawyer-list">Lawyers</a> <!-- Redirects to Home -->
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/about.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/contact.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../pages/help.html">Help</a>
+                </li>
+            </ul>
+            <a class="contact-icon" href="../pages/register.html"><i class="bi bi-person-circle"></i></a> 
+        </div>
+    </div>
+</nav><br /><br /><br /><br />
+    <!-- Carousel Section -->
+    <div id="lawyerCarousel" class="carousel slide mt-5" data-bs-ride="carousel" data-bs-interval="3000">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="../assets/images/carosal1.png" class="d-block w-100" alt="Carousel Image 1">
+                <div class="carousel-caption one">
+                    <h1>Expert Legal Solutions</h1>
+                    <p>Justice is our mission, and you are our priority!</p>
+                    <p>-Gayatri Bhosale</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="../assets/images/carosal2.png" class="d-block w-100" alt="Carousel Image 2">
+                <div class="carousel-caption two">
+                    <h1>Trusted Legal Partner</h1>
+                    <p>Protecting your interests, defending your future.</p>
+                    <p>-Sudhir Shinde</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="../assets/images/carosal3.png" class="d-block w-100" alt="Carousel Image 3">
+                <div class="carousel-caption three">
+                    <h1>Justice With Confidence</h1>
+                    <p>Legal solutions for businesses that <br />mean business!</p>
+                    <p>-Samta Rav</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#lawyerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#lawyerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
     </div>
     <div class="container py-4">
         <!-- Search and Filter -->
@@ -133,164 +516,376 @@
                 </select>
             </div>
         </div>
-        
+        <!-- Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fw-bold" id="appointmentModalLabel">Get Legal Help</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm" action="#" method="POST">
+                        <div class="mb-3">
+                            <label for="fname" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fname" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Contact Number</label>
+                            <input type="number" class="form-control" id="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <input type="text" class="form-control" id="address" placeholder="Enter your address" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="appointmentDateTime" class="form-label">Appointment Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="appointmentDateTime" required>
+                        </div>
+                        <button type="submit" class="btn btn-light w-100">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
         <!-- Lawyer List -->
-        <div class="row" id="lawyer-list">
-            <div class="col-md-4 lawyer-card criminal">
-                <div class="card">
-                    <img src="../assets/images/lowyer1.jpg" class="lawyer-img" alt="John Doe">
-                    <div class="card-body">
-                        <h5 class="card-title">John Doe</h5>
-                        <p class="card-text">Criminal Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
+<div class="row" id="lawyer-list">
+    <div class="col-md-4 lawyer-card criminal">
+        <div class="card">
+            <img src="../assets/images/lowyer1.jpg" class="lawyer-img" alt="John Doe">
+            <div class="card-body">
+                <h5 class="card-title">John Doe</h5>
+                <p class="card-text">Criminal Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>10+</span>
+                        <p>Years of Experience</p>
                     </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card family">
-                <div class="card">
-                    <img src="../assets/images/lowyer2.jpg" class="lawyer-img" alt="Jane Smith">
-                    <div class="card-body">
-                        <h5 class="card-title">Jane Smith</h5>
-                        <p class="card-text">Family Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card corporate">
-                <div class="card">
-                    <img src="../assets/images/lowyer4.jpg" class="lawyer-img" alt="Robert Johnson">
-                    <div class="card-body">
-                        <h5 class="card-title">Robert Johnson</h5>
-                        <p class="card-text">Corporate Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card criminal">
-                <div class="card">
-                    <img src="../assets/images/lowyer3.jpg" class="lawyer-img" alt="John Doe">
-                    <div class="card-body">
-                        <h5 class="card-title">Sumedh Adhav</h5>
-                        <p class="card-text">Criminal Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card family">
-                <div class="card">
-                    <img src="../assets/images/lowyer5.jpg" class="lawyer-img" alt="Jane Smith">
-                    <div class="card-body">
-                        <h5 class="card-title">Sohel Khan</h5>
-                        <p class="card-text">Family Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card corporate">
-                <div class="card">
-                    <img src="../assets/images/lowyer6.jpg" class="lawyer-img" alt="Robert Johnson">
-                    <div class="card-body">
-                        <h5 class="card-title">Aruna Gogawale</h5>
-                        <p class="card-text">Corporate Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card property">
-                <div class="card">
-                    <img src="../assets/images/lowyer7.jpg" class="lawyer-img" alt="David Brown">
-                    <div class="card-body">
-                        <h5 class="card-title">Amita Sharma</h5>
-                        <p class="card-text">Property Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card property">
-                <div class="card">
-                    <img src="../assets/images/lowyer8.jpg" class="lawyer-img" alt="David Brown">
-                    <div class="card-body">
-                        <h5 class="card-title">Suhani Shaikh</h5>
-                        <p class="card-text">Property Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 lawyer-card tax">
-                <div class="card">
-                    <img src="../assets/images/lowyer9.jpg" class="lawyer-img" alt="Lisa Green">
-                    <div class="card-body">
-                        <h5 class="card-title">Sima Rav</h5>
-                        <p class="card-text">Tax & Finance Lawyer</p>
-                        <button class="btn btn-primary">Book Appointment</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Carousel Section -->
-        <div id="lawyerCarousel" class="carousel slide mt-5" data-bs-ride="carousel" data-bs-interval="3000">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="../assets/images/carosal1.png" class="d-block w-100" alt="Carousel Image 1">
-                    <div class="carousel-caption one">
-                        <h1>Expert Legal Solutions</h1>
-                        <p>Justice is our mission, and you are our priority!</p>
-                        <p>-Gayatri Bhosale</p>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <img src="../assets/images/carosal2.png" class="d-block w-100" alt="Carousel Image 2">
-                    <div class="carousel-caption two">
-                        <h1>Trusted Legal Partner</h1>
-                        <p>Protecting your interests, defending your future.</p>
-                        <p>-Sudhir Shinde</p>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <img src="../assets/images/carosal3.png" class="d-block w-100" alt="Carousel Image 3">
-                    <div class="carousel-caption three">
-                        <h1>Justice With Confidence</h1>
-                        <p>Legal solutions for businesses that <br />mean business!</p>
-                        <p>-Samta Rav</p>
-                    </div>
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#lawyerCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#lawyerCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
 
-        <!-- Include Footer -->
-        <div id="footer-placeholder"></div>
-        
+                    <div class="info">
+                        <span>Supreme Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>250+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <!--style="margin-left:23%;"-->
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer1Modal">View More</button>
+            </div>
+        </div>
+    </div>
+    <!-- Lawyer 1 Modal -->
+    <div class="modal fade" id="lawyer1Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">John Doe - Criminal Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer1.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>10+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>Supreme Court</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>250+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>Brief Info:</strong> John Doe is an expert criminal lawyer, known for handling high-profile cases and winning complex trials.A criminal lawyer is a legal professional specializing in defending individuals and organizations accused of criminal offenses. Their primary role is to ensure that the accused receive a fair trial while protecting their legal rights. Criminal lawyers handle a wide range of cases, including theft, assault, drug offenses, fraud, and even serious charges like murder. They provide legal advice, represent clients in court, negotiate plea deals, and build strong defense strategies based on evidence and legal precedents. With extensive knowledge of criminal law, these attorneys play a crucial role in upholding justice by advocating for both defendants and victims within the legal system.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 lawyer-card family">
+        <div class="card">
+            <img src="../assets/images/lowyer2.jpg" class="lawyer-img" alt="Jane Smith">
+            <div class="card-body">
+                <h5 class="card-title">Jane Smith</h5>
+                <p class="card-text">Family Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>8+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>High Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>180+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 lawyer-card corporate">
+        <div class="card">
+            <img src="../assets/images/lowyer4.jpg" class="lawyer-img" alt="Robert Johnson">
+            <div class="card-body">
+                <h5 class="card-title">Robert Johnson</h5>
+                <p class="card-text">Corporate Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>12+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>Business Tribunal</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>300+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 lawyer-card criminal">
+        <div class="card">
+            <img src="../assets/images/lowyer3.jpg" class="lawyer-img" alt="Sumedh Adhav">
+            <div class="card-body">
+                <h5 class="card-title">Sumedh Adhav</h5>
+                <p class="card-text">Criminal Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>7+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>District Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>150+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 lawyer-card family">
+        <div class="card">
+            <img src="../assets/images/lowyer5.jpg" class="lawyer-img" alt="Sohel Khan">
+            <div class="card-body">
+                <h5 class="card-title">Sohel Khan</h5>
+                <p class="card-text">Family Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>9+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>Family Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>200+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 lawyer-card corporate">
+        <div class="card">
+            <img src="../assets/images/lowyer6.jpg" class="lawyer-img" alt="Aruna Gogawale">
+            <div class="card-body">
+                <h5 class="card-title">Aruna Gogawale</h5>
+                <p class="card-text">Corporate Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>11+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>High Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>280+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 lawyer-card property">
+        <div class="card">
+            <img src="../assets/images/lowyer7.jpg" class="lawyer-img" alt="Amita Sharma">
+            <div class="card-body">
+                <h5 class="card-title">Amita Sharma</h5>
+                <p class="card-text">Property Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>6+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>Civil Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>120+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 lawyer-card property">
+        <div class="card">
+            <img src="../assets/images/lowyer8.jpg" class="lawyer-img" alt="Suhani Shaikh">
+            <div class="card-body">
+                <h5 class="card-title">Suhani Shaikh</h5>
+                <p class="card-text">Property Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>5+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>Civil Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>110+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 lawyer-card tax">
+        <div class="card">
+            <img src="../assets/images/lowyer9.jpg" class="lawyer-img" alt="Sima Rav">
+            <div class="card-body">
+                <h5 class="card-title">Sima Rav</h5>
+                <p class="card-text">Tax & Finance Lawyer</p>
+                <!-- Info Container -->
+                <div class="info-container">
+                    <div class="info">
+                        <span>10+</span>
+                        <p>Years of Experience</p>
+                    </div>
+
+                    <div class="info">
+                        <span>Financial Tribunal</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>230+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Footer -->
+<footer class="footer bg-dark text-light ">
+    <div class="container">
+        <div class="row text-center">
+            <!-- Logo -->
+            <div class="col-md-3 footer-logo">
+                <img src="../assets/images/logo1.png" alt="Company Logo">
+            </div>
+
+            <!-- Footer Links -->
+            <div class="col-md-3">
+                <h5 class="text-uppercase mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="footer-link">Home</a></li>
+                    <li><a href="index.html#lawyer-list" class="footer-link">Lawyers</a></li>
+                    <li><a href="#" class="footer-link">About Us</a></li>
+                    <li><a href="#" class="footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Lawyer Types -->
+            <div class="col-md-3 lawyer-links">
+                <h5 class="text-uppercase mb-3">Lawyer Types</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Corporate Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Family Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Property Lawyer</a></li>
+                    <li><a href="#" class="footer-link">Criminal Lawyer</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div class="col-md-3">
+                <h5 class="text-uppercase mb-3">Follow Us</h5>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
         <script>
-            document.addEventListener("DOMContentLoaded", function () {
-        fetch("../components/navbar.html")
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error("Network response was not ok");
-                }
-                return response.text();
-            })
-            .then(data => {
-                document.getElementById("navbar-placeholder").innerHTML = data;
-            })
-            .catch(error => console.error("Error loading navbar:", error));
-
-        fetch("footer.html")
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById("footer-placeholder").innerHTML = data;
-            })
-            .catch(error => console.error("Error loading footer:", error));
-    });
             document.getElementById('filter').addEventListener('change', function() {
                 let selectedCategory = this.value;
                 let lawyers = document.querySelectorAll('.lawyer-card');
