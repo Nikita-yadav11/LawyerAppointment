@@ -13,255 +13,245 @@
         
         <!-- Font Awesome -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
-    
+    <!-- Bootstrap Bundle JS (Includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
         <style>
-            /* Global Styles */
-            html, body {
-                height: 100%;
-                margin: 0;
-                padding: 0;
-                display: flex;
-                flex-direction: column;
-            }
-    
-            body {
-                font-family: "Times New Roman", Times, serif;
-                color: #1F2839;
-                background-color: #f5f5f5;
-                padding-top: 0px; /* Prevents navbar overlap */
-                flex: 1;
-            }
-    
-            /* Navbar Styling */
-            .navbar {
-            background-color: #1F2839;
-            padding: 15px 0; 
-            height: 100px;
-            font-family: 'Times New Roman', Times, serif;
-        }
-        .navbar-brand img {
-            height: 180px; 
-            width: auto;
-            object-fit: contain;
-        }
-        .navbar-nav .nav-link {
-            color: #F5F5EF;
-            font-weight: 500;
-            margin-left: 5px;
-            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
-            padding: 12px 18px;
-            border-radius: 5px;
-            font-size: 1.2rem;
-        }
-        .navbar-nav .nav-link:hover, 
-        .navbar-nav .nav-link.active {
-            background-color: #B69D74;
-            color: #1F2839;
-        }
-        .navbar-toggler {
-            border-color: #B69D74;
-        }
-        .navbar-toggler-icon {
-            filter: invert(1);
-        }
-        .contact-icon {
-            color: #F5F5EF;
-            font-size: 1.5rem;
-            margin-left: 15px;
-            transition: color 0.3s ease-in-out;
-        }
-        .contact-icon:hover {
-            color: #B69D74;
-        }
-        /* Mobile view adjustments */
+/* General Styles */
+html, body {
+   
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: "Times New Roman", Times, serif;
+    color: #1F2839;
+    background-color: #f5f5f5;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: #1F2839;
+    padding: 15px 0;
+    height: 100px;
+    font-family: 'Times New Roman', Times, serif;
+}
+.navbar-brand img {
+    height: 140px;
+    width: auto;
+    object-fit: contain;
+}
+.navbar-nav .nav-link {
+    color: #F5F5EF;
+    font-weight: 500;
+    margin-left: 5px;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-size: 1.2rem;
+}
+.navbar-nav .nav-link:hover, 
+.navbar-nav .nav-link.active {
+    background-color: #B69D74;
+    color: #1F2839;
+}
+.navbar-toggler {
+    border-color: #B69D74;
+}
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+.contact-icon {
+    color: #F5F5EF;
+    font-size: 1.5rem;
+    margin-left: 15px;
+    transition: color 0.3s ease-in-out;
+}
+.contact-icon:hover {
+    color: #B69D74;
+}
+
+/* Mobile Navbar Adjustments */
 @media (max-width: 991px) {
     .navbar-nav {
         text-align: center;
         width: 100%;
     }
-
     .navbar-nav .nav-item {
         width: 100%;
     }
-
     .navbar-nav .nav-link {
         display: block;
         margin: 5px 0;
         padding: 12px;
         font-size: 1rem;
     }
-
     .contact-icon {
         display: block;
         text-align: center;
         margin: 10px auto;
     }
-
     .navbar-brand img {
-        height: 60px; /* Adjust logo size for mobile */
+        height: 60px;
     }
-
     .navbar-toggler {
         border: none;
         outline: none;
     }
-
-    .navbar-toggler-icon {
-        filter: invert(1);
-        width: 30px;
-        height: 30px;
-    }
-
-    /* Ensure navbar collapses properly */
     .navbar-collapse {
         background-color: #1F2839;
         padding: 10px;
     }
 }
-    
-            /* Help Section */
-            .container {
-                margin: 50px auto;
-                max-width: 90%;
-                animation: fadeIn 1s ease-in-out;
-                flex: 1; /* Ensures content expands and pushes footer down */
-            }
-            .content-wrapper {
-                display: flex;
-                flex-wrap: wrap;
-                background: rgba(255, 255, 255, 0.9);
-                border-radius: 10px;
-                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-                overflow: hidden;
-            }
-            .help-text, .image-container {
-                flex: 1;
-                padding: 20px;
-                min-width: 300px;
-            }
-            .help-section {
-                margin-bottom: 20px;
-                padding: 15px;
-                background: #f8f9fa;
-                border-left: 5px solid #B69D74;
-                border-radius: 5px;
-                transition: 0.3s;
-            }
-            .help-section:hover {
-                transform: translateX(5px);
-            }
-            .help-section h4 {
-                color: #B69D74;
-            }
-            .image-container {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background: #fff;
-            }
-            .image-container img {
-                width: 100%;
-                max-width: 700px;
-                max-height: 700px;
-                padding: 10px;
-                transition: 0.3s;
-            }
-            .image-container img:hover {
-                transform: scale(1.05);
-            }
-            .btn-custom {
-                background-color: #B69D74;
-                color: white;
-                padding: 10px 20px;
-                border-radius: 5px;
-                text-decoration: none;
-                display: inline-block;
-                margin-top: 20px;
-                transition: 0.3s;
-            }
-            .btn-custom:hover {
-                background-color: #9B865E;
-                transform: scale(1.05);
-            }
-    
-            /* Title Section */
-            .title-section {
-                text-align: center;
-                margin-bottom: 0px;
-                animation: fadeIn 1.5s ease-in-out;
-            }
-            .title-section h2 {
-                font-size: 36px;
-                font-weight: bold;
-                color: #B69D74;
-                font-family: 'Georgia', serif;
-            }
-            .title-section p {
-                font-size: 18px;
-                color: #555;
-            }
-    
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(-20px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-           
-            /* Footer Styling */
-            .footer {
-                background-color: #1F2839 !important;
-                color: #F5F5EF !important;
-                width: 100%;
-                padding: 20px 0;
-                position: relative;
-                margin-top: auto;
-            }
-    
-            .footer-logo img {
-                max-width: 150px;
-                height: auto;
-            }
-    
-            .footer-link {
-                color: #F5F5EF !important;
-                text-decoration: none;
-                font-weight: 500;
-                transition: color 0.3s ease-in-out;
-                display: block;
-            }
-    
-            .footer-link:hover {
-                color: #B69D74 !important;
-            }
-    
-            /* Social Icons */
-            .social-icon {
-                color: #B69D74;
-                font-size: 20px;
-                margin: 5px;
-                transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
-            }
-    
-            .social-icon:hover {
-                color: #F5F5EF;
-                transform: scale(1.2);
-            }
-    
-            /* Responsive Fix */
-            @media (max-width: 768px) {
-                .footer .text-md-start, .footer .text-md-end {
-                    text-align: center !important;
-                }
-                .footer-logo {
-                    text-align: center;
-                    margin-bottom: 10px;
-                }
-                .lawyer-links {
-                    text-align: center;
-                    margin-top: 10px;
-                }
-            }
-       
-        </style>
+
+/* Title Section (Fixed Overlap Issue) */
+.title-section {
+    text-align: center;
+    margin-top: 20px; /* Reduced to prevent excessive gap */
+    padding: 20px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+.title-section h2 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #B69D74;
+    font-family: 'Georgia', serif;
+}
+.title-section p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Help Section */
+.container {
+    margin-top: 20px;
+    max-width: 90%;
+    animation: fadeIn 1s ease-in-out;
+    flex: 1;
+}
+.content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+.help-text, .image-container {
+    flex: 1;
+    padding: 20px;
+    min-width: 300px;
+}
+.help-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-left: 5px solid #B69D74;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+.help-section:hover {
+    transform: translateX(5px);
+}
+.help-section h4 {
+    color: #B69D74;
+}
+
+/* Image Section */
+.image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+.image-container img {
+    width: 100%;
+    max-width: 700px;
+    max-height: 700px;
+    padding: 10px;
+    transition: 0.3s;
+}
+.image-container img:hover {
+    transform: scale(1.05);
+}
+
+/* Buttons */
+.btn-custom {
+    background-color: #B69D74;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+.btn-custom:hover {
+    background-color: #9B865E;
+    transform: scale(1.05);
+}
+
+/* Footer Styling */
+.footer {
+    background-color: #1F2839 !important;
+    color: #F5F5EF !important;
+    width: 100%;
+    padding: 20px 0;
+    position: relative;
+    margin-top: auto;
+}
+.footer-logo img {
+    max-width: 150px;
+    height: auto;
+}
+.footer-link {
+    color: #F5F5EF !important;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+    display: block;
+}
+.footer-link:hover {
+    color: #B69D74 !important;
+}
+
+/* Social Icons */
+.social-icon {
+    color: #B69D74;
+    font-size: 20px;
+    margin: 5px;
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+.social-icon:hover {
+    color: #F5F5EF;
+    transform: scale(1.2);
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer .text-md-start, .footer .text-md-end {
+        text-align: center !important;
+    }
+    .footer-logo {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .lawyer-links {
+        text-align: center;
+        margin-top: 10px;
+    }
+    .footer .col-md-3 {
+        margin-bottom: 20px;
+    }
+}
+
+/* Fade-In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+ </style>
     </head>
     <body>
 
