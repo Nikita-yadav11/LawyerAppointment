@@ -270,6 +270,7 @@
     .btn-primary {
         font-size: 12px;
         padding: 8px 12px;
+        margin-top: 10px;
     }
     /* Search & Filter */
     .row.mb-4 {
@@ -436,18 +437,18 @@
 <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
         <a class="navbar-brand" href="#">
-            <img src="../assets/images/logo1.png" alt="Website Logo"> <!-- Replace with your logo image path -->
+            <img src="../assets/images/logo1.png" alt="Website Logo"> 
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">  <!-- Align Nav Tabs to Right -->
+            <ul class="navbar-nav ms-auto">  
                 <li class="nav-item">
                     <a class="nav-link active" href="../pages/home.html">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#lawyer-list">Lawyers</a> <!-- Redirects to Home -->
+                    <a class="nav-link" href="#lawyer-list">Lawyers</a> 
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="../pages/about.html">About Us</a>
@@ -459,7 +460,7 @@
                     <a class="nav-link" href="../pages/help.html">Help</a>
                 </li>
             </ul>
-            <a class="contact-icon" href="../pages/register.html"><i class="bi bi-person-circle"></i></a> 
+            <a class="contact-icon" href="../pages/login.html"><i class="bi bi-person-circle"></i></a> 
         </div>
     </div>
 </nav><br /><br /><br /><br />
@@ -579,7 +580,6 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
-                <!--style="margin-left:23%;"-->
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer1Modal">View More</button>
             </div>
         </div>
@@ -610,7 +610,7 @@
                             <p>Cases Faced</p>
                         </div>
                     </div>
-                    <p><strong>Brief Info:</strong> John Doe is an expert criminal lawyer, known for handling high-profile cases and winning complex trials.A criminal lawyer is a legal professional specializing in defending individuals and organizations accused of criminal offenses. Their primary role is to ensure that the accused receive a fair trial while protecting their legal rights. Criminal lawyers handle a wide range of cases, including theft, assault, drug offenses, fraud, and even serious charges like murder. They provide legal advice, represent clients in court, negotiate plea deals, and build strong defense strategies based on evidence and legal precedents. With extensive knowledge of criminal law, these attorneys play a crucial role in upholding justice by advocating for both defendants and victims within the legal system.</p>
+                    <p><strong>About:</strong> <br />John Doe is an expert criminal lawyer, known for handling high-profile cases and winning complex trials.A criminal lawyer is a legal professional specializing in defending individuals and organizations accused of criminal offenses. Their primary role is to ensure that the accused receive a fair trial while protecting their legal rights. Criminal lawyers handle a wide range of cases, including theft, assault, drug offenses, fraud, and even serious charges like murder. They provide legal advice, represent clients in court, negotiate plea deals, and build strong defense strategies based on evidence and legal precedents. With extensive knowledge of criminal law, these attorneys play a crucial role in upholding justice by advocating for both defendants and victims within the legal system.</p>
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
@@ -642,10 +642,45 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer2Modal">View More</button>
             </div>
         </div>
     </div>
-
+    <!-- Lawyer 2 Modal -->
+    <div class="modal fade" id="lawyer2Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Jane Smith - Family Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer2.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>8+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>High Court</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>180+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>About:</strong> 
+                        <br />Jane Smith is an experienced family lawyer specializing in divorce, child custody, adoption, and domestic disputes. With a compassionate yet strategic approach, she helps clients navigate complex legal matters, ensuring fair resolutions in cases involving marriage agreements, property division, and parental rights. Known for her dedication and strong advocacy, Jane provides personalized legal guidance, whether drafting prenuptial agreements or securing protection orders for victims of domestic violence. Her expertise and commitment make her a trusted choice for those facing family-related legal challenges.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 lawyer-card corporate">
         <div class="card">
             <img src="../assets/images/lowyer4.jpg" class="lawyer-img" alt="Robert Johnson">
@@ -670,10 +705,45 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer3Modal">View More</button>
             </div>
         </div>
     </div>
-
+    <!-- Lawyer 3 Modal -->
+    <div class="modal fade" id="lawyer3Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Robert Johnson - Corporate Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer4.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>12+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>Business Tribunal</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>300+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>About:</strong> 
+                        <br />Robert Johnson is a highly skilled corporate lawyer specializing in business law, mergers and acquisitions, contract negotiations, and regulatory compliance. With years of experience advising startups and large corporations, he helps businesses navigate complex legal frameworks, ensuring smooth operations and risk management. Whether drafting business agreements, handling corporate disputes, or ensuring compliance with industry regulations, Robert provides strategic legal guidance tailored to his clients’ needs. His expertise and commitment make him a trusted advisor for businesses seeking legal protection and growth.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 lawyer-card criminal">
         <div class="card">
             <img src="../assets/images/lowyer3.jpg" class="lawyer-img" alt="Sumedh Adhav">
@@ -698,10 +768,45 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer4Modal">View More</button>
             </div>
         </div>
     </div>
-
+    <!-- Lawyer 4 Modal -->
+    <div class="modal fade" id="lawyer4Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sumedh Adhav - Criminal Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer3.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>7+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>District Court</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>150+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>About:</strong> 
+                        <br />Sumedh Adhav is a skilled criminal lawyer specializing in defending clients against criminal charges, including theft, fraud, assault, and white-collar crimes. With a strong understanding of criminal law and courtroom strategies, he provides aggressive defense and ensures that his clients’ rights are protected throughout the legal process. Whether negotiating plea deals, challenging evidence, or representing clients in trials, Sumedh is committed to delivering justice with integrity and dedication. His expertise and passion for law make him a trusted advocate for those facing criminal accusations.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 lawyer-card family">
         <div class="card">
             <img src="../assets/images/lowyer5.jpg" class="lawyer-img" alt="Sohel Khan">
@@ -726,10 +831,45 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer5Modal">View More</button>
             </div>
         </div>
     </div>
-
+    <!-- Lawyer 5 Modal -->
+    <div class="modal fade" id="lawyer5Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sohel Khan - Family Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer5.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>9+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>Family Court</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>200+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>About:</strong> 
+                        <br />Sohel Khan is a knowledgeable family lawyer with expertise in handling divorce settlements, child custody disputes, spousal support, and domestic violence cases. He is committed to guiding clients through emotionally challenging legal processes with professionalism and care. From negotiating fair property divisions to assisting with adoption and guardianship proceedings, Sohel ensures that his clients receive the best legal representation. His dedication to protecting family rights and finding amicable solutions makes him a reliable advocate for those seeking legal assistance in family matters.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 lawyer-card corporate">
         <div class="card">
             <img src="../assets/images/lowyer6.jpg" class="lawyer-img" alt="Aruna Gogawale">
@@ -754,10 +894,45 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer6Modal">View More</button>
             </div>
         </div>
     </div>
-
+    <!-- Lawyer 6 Modal -->
+    <div class="modal fade" id="lawyer6Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Aruna Gogawale - Corporate Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer6.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>11+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>High Court</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>280+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>About:</strong> 
+                        <br />Aruna Gogawale is an experienced corporate lawyer specializing in business law, contract negotiations, mergers and acquisitions, and corporate compliance. She provides strategic legal counsel to startups, small businesses, and large corporations, helping them navigate complex legal frameworks and minimize risks. Whether drafting business agreements, handling corporate disputes, or ensuring regulatory compliance, Aruna is committed to protecting her clients' interests. Her expertise, attention to detail, and proactive approach make her a trusted legal advisor in the corporate world.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 lawyer-card property">
         <div class="card">
             <img src="../assets/images/lowyer7.jpg" class="lawyer-img" alt="Amita Sharma">
@@ -782,10 +957,45 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer7Modal">View More</button>
             </div>
         </div>
     </div>
-
+    <!-- Lawyer 7 Modal -->
+    <div class="modal fade" id="lawyer7Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Amita Sharma - Property Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer7.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>6+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>Civil Court</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>120+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>About:</strong> 
+                        <br />Amita Sharma is a highly skilled property lawyer specializing in real estate transactions, land disputes, lease agreements, and property documentation. She assists individuals, businesses, and investors in navigating complex property laws, ensuring smooth transactions and legal compliance. Whether handling property purchases, resolving disputes, or verifying land titles, Amita provides reliable legal guidance with a detail-oriented approach. Her expertise and commitment to protecting clients' property rights make her a trusted advisor in real estate law.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 lawyer-card property">
         <div class="card">
             <img src="../assets/images/lowyer8.jpg" class="lawyer-img" alt="Suhani Shaikh">
@@ -810,10 +1020,45 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer8Modal">View More</button>
             </div>
         </div>
     </div>
-
+    <!-- Lawyer 8 Modal -->
+    <div class="modal fade" id="lawyer8Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Suhani Shaikh - Property Lawyer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../assets/images/lowyer8.jpg" class="lawyer-modal-img" alt="John Doe">
+                    <div class="info-container">
+                        <div class="info">
+                            <span>5+</span>
+                            <p>Years of Experience</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>Civil Court</span>
+                            <p>Court</p>
+                        </div>
+    
+                        <div class="info">
+                            <span>110+</span>
+                            <p>Cases Faced</p>
+                        </div>
+                    </div>
+                    <p><strong>About:</strong> 
+                        <br />Sima Rav is a skilled tax and finance lawyer specializing in corporate taxation, financial regulations, wealth management, and tax dispute resolution. She provides expert legal counsel to businesses, entrepreneurs, and individuals, ensuring compliance with tax laws and financial regulations. Whether handling tax audits, structuring financial transactions, or advising on investment strategies, Sima offers tailored legal solutions to safeguard her clients' financial interests. Her deep understanding of tax laws and strategic approach make her a trusted advisor in tax and finance matters.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="col-md-4 lawyer-card tax">
         <div class="card">
             <img src="../assets/images/lowyer9.jpg" class="lawyer-img" alt="Sima Rav">
@@ -838,11 +1083,46 @@
                     </div>
                 </div>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Appointment</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#lawyer9Modal">View More</button>
             </div>
         </div>
     </div>
 </div>
+<!-- Lawyer 9 Modal -->
+<div class="modal fade" id="lawyer9Modal" tabindex="-1" aria-labelledby="lawyer1Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sima Rav - Tax & Finance Lawyer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <img src="../assets/images/lowyer9.jpg" class="lawyer-modal-img" alt="John Doe">
+                <div class="info-container">
+                    <div class="info">
+                        <span>6+</span>
+                        <p>Years of Experience</p>
+                    </div>
 
+                    <div class="info">
+                        <span>Civil Court</span>
+                        <p>Court</p>
+                    </div>
+
+                    <div class="info">
+                        <span>120+</span>
+                        <p>Cases Faced</p>
+                    </div>
+                </div>
+                <p><strong>About:</strong> 
+                    <br/>Sima Rav is a skilled tax and finance lawyer specializing in corporate taxation, financial regulations, wealth management, and tax dispute resolution. She provides expert legal counsel to businesses, entrepreneurs, and individuals, ensuring compliance with tax laws and financial regulations. Whether handling tax audits, structuring financial transactions, or advising on investment strategies, Sima offers tailored legal solutions to safeguard her clients' financial interests. Her deep understanding of tax laws and strategic approach make her a trusted advisor in tax and finance matters.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">View Less</button>
+            </div>
+        </div>
+    </div>
+</div>
         <!-- Footer -->
 <footer class="footer bg-dark text-light ">
     <div class="container">
@@ -883,6 +1163,7 @@
                 <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
             </div>
         </div>
+        <p>&copy; 2025 created by Telphatech Team.</p>
     </div>
 </footer>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
